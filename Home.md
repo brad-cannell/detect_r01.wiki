@@ -6,8 +6,7 @@ Welcome to the detect_fu_interviews_public wiki!
 
 * **codebooks**. This folder contains the codebooks for the F/U interview data frames. It also contains the code used to create the codebooks.
 
-* **data**. This folder contains data files (e.g., csv, Rds). 
-  * This folder should not contain any raw study data. That study data should remain on FM Pro.
+* **data**. This folder contains data files including raw and cleaned data (e.g., csv, Rds). 
 
 * **data_management**. This folder contains code files used to import, clean, and transform the F/U interview data.
 
@@ -48,19 +47,21 @@ Welcome to the detect_fu_interviews_public wiki!
 
 -   **data_management folder**
 
-    -   **data_01_import.qmd** - Imports APS investigations, clutter scale, general health, observational measures, self-report, and sociodemographic information datasets from FileMaker Pro into the programming environment.
+    -   **data_01_aps_investigations_import.qmd** -  Cleans the raw APS investigations dataset from the CSV file in the shared folder and creates an RDS file containing the cleaned data.
 
-    -   **data_02_aps_investigations_import.qmd** -  Cleans the APS investigations dataset and creates an RDS file containing the cleaned data.
+    -   **data_02_clutter_scale_import.qmd** -  Cleans the raw clutter scale dataset from the CSV file in the shared folder and creates an RDS file containing the cleaned data.
 
-    -   **data_03_clutter_scale_import.qmd** -  Cleans the clutter scale dataset and creates an RDS file containing the cleaned data.
+    -   **data_03_general_health_import.qmd** -  Cleans the raw general health dataset from the CSV file in the shared folder and creates an RDS file containing the cleaned data.
 
-    -   **data_04_general_health_import.qmd** -  Cleans the general health dataset and creates an RDS file containing the cleaned data.
+    -   **data_04_observational_measures_import.qmd** - Cleans the raw observational measures dataset from the CSV file in the shared folder and creates an RDS file containing the cleaned data.
 
-    -   **data_05_observational_measures_import.qmd** - Cleans the observational measures dataset and creates an RDS file containing the cleaned data.
+    -   **data_05_self-report_import.qmd** - Cleans the raw self-report dataset from the CSV file in the shared folder and creates an RDS file containing the cleaned data.
 
-    -   **data_06_self-report_import.qmd** - Cleans the self-report dataset and creates an RDS file containing the cleaned data.
+    -   **data_06_sociodemographic_information_import.qmd** - Cleans the raw sociodemographic information dataset from the CSV file in the shared folder and creates an RDS file containing the cleaned data.\
 
-    -   **data_07_sociodemographic_information_import.qmd** - Cleans the sociodemographic information dataset and creates an RDS file containing the cleaned data.\
+    -   **data_07_lead_panel_assessment_import.qmd** - Cleans the raw lead panel assessment dataset from the CSV file in the shared folder and creates an RDS file containing the cleaned data.
+
+    -   **data_08_participant_import.qmd** - Cleans the raw participant dataset from the CSV file in the shared folder and creates an RDS file containing the cleaned data.
 
 -   **codebooks folder**
 
