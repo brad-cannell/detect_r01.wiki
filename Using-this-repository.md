@@ -11,7 +11,7 @@ There are two sub-folders within the **data** folder:
 * **cleaned_rds_files**: It contains the cleaned DETECT FU data files stored in RDS format.
 * **raw**: It contains the raw DETECT FU data files downloaded from FileMaker Pro in CSV format.
 
-After cloning the repository, add a data folder called "data". As long as you name it "data," it will be ignored by git. Download the data from SharePoint into the data folder created on your local repository clone.
+After cloning the repository, add a data folder called "data." As long as you name it "data," it will be ignored by git. Download the data from SharePoint into the data folder created on your local repository clone.
 
 # Editing the data
 
