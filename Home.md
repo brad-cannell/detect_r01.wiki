@@ -1,78 +1,43 @@
-Welcome to the detect_fu_interviews_public wiki!
+# Welcome to the link2care_public wiki!
 
-# File structure
+This wiki Contains notes on using the link2care_public repository. This GitHub repository (i.e., brad-cannell/link2care_public) contains the statistical programming code that was used to clean the Link2Care data and prepare if for analysis (most of it written in the R language). 
 
-* **analysis**. This folder contains code files used for analysis (e.g., for reports and manuscripts).
+If you are reading this, you are probably interested in analyzing Link2Care project data. For most data analysis projects, you shouldn't need to modify, or even concern yourself with, the code in this repository. Why? Because the data set named `combined_participant_data.Rds`/`combined_participant_data.sav` (R/SPSS formats) should be all you need for your analysis, and the code in this repository is for _creating_ those data sets -- not _analyzing_ them. Any data analysis code you create that is specific to a manuscript, poster, report, etc. should be stored in a separate repository.
 
-* **codebooks**. This folder contains the codebooks for the F/U interview data frames. It also contains the code used to create the codebooks.
+However, there may be times when the combined participant data set needs to be modified for some reason. Below, we give instructions for doing so. 
 
-* **data**. This folder contains data files including raw and cleaned data (e.g., csv, Rds). 
+## Quick start
 
-* **data_management**. This folder contains code files used to import, clean, and transform the F/U interview data.
+Here's a quick overview of how to start working with the Link2Care data. Additional details are provided on the topic-specific pages available in the table of contents on the right-hand side of the screen.
 
-* **docs**. This folder contains Word, PDF, and other documents that aren't direct inputs to, or outputs of, any data management or analysis code, but they do provide context or other useful information.
+To get started, you will want to make sure you have [R](https://cran.r-project.org/) and [RStudio](https://www.rstudio.com/products/rstudio/) installed on your computer. If you don't know how to install them, you can find instructions in [R for Epidemiology](https://www.r4epi.com/installing-r-and-rstudio.html) or on [RStudio's website](https://posit.co/download/rstudio-desktop/). Additionally, the majority of the code files are saved in the **Quarto** file format. If you are unfamiliar with Quarto files, you can read more about them in [R for Epidemiology](https://www.r4epi.com/quarto-files) or on the [Quarto homepage](https://quarto.org/).
 
-* **exploratory**. This folder contains code for minor one-off and exploratory analyses.
+### If you just want to analyze the cleaned Link2Care survey data
 
-* **img**. This folder contains image files.
+This section gives instructions for analyzing the cleaned Link2Care survey data, as opposed to _modifying_ the cleaned Linked2Care survey data.
 
-* **r**. This folder contains R scripts. Typically, R scripts are only used for writing custom functions.
+1. View or download the codebook. Please view the [[Codebooks]] wiki page for more information.
 
+2. Download the data. Please view the [[Link2Care Data]] wiki page for more information.
 
-# File naming conventions
+3. Complete your data analysis. We recommend that you [create a GitHub repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories) for your data analysis project. If you do so, please let us know so that we can link to it from this repository.
 
-* Separate data cleaning and data analysis into separate Rmd files.
-  - Data cleaning files should be named: 
-    + data_[order number]_[purpose]
-    + Example: data_03_prep_for_sna
-  - Analysis files that do not directly create a table or figure should be
-    named: 
-    + analysis_[order number]_[brief summary of content]
-    + Example: analysis_01_exploratory
-  - Analysis files that DO directly create a table or figure should be named:
-    + table_[brief summary of content] or 
-    + fig_[brief summary of content]
-    + Example: table_network_characteristics
+### If you want to modify the cleaned Link2Care survey data
 
-* Images should be png and should be saved to the img folder and given a 
-  descriptive name.
+This section gives instructions for modifying the cleaned Link2Care survey data. Again, this should not be done frequently, and should never be done without notifying the project's principal investigators.
 
-* Word and pdf files should be saved to the docs folder and given a 
-  descriptive name.
+1. Clone the repository. Please view the [[Cloning the Repository]] wiki page for more information.
 
-* RDS, RData, CSV, Excel, etc. files should be saved to the data folder and
-  given a descriptive name.
+2. Download the data. Please view the [[Link2Care Data]] wiki page for more information.
 
-# File Purpose Descriptions
+3. Begin editing the code files. Please view the [[File Structure]] wiki page for more information about the purpose of each file.
 
--   **data_management folder**
+4. Create a pull request to request that the changes you made to the code files be permanently incorporated into the repository. If you are unfamiliar with pull requests, you can learn more about them in [R for Epidemiology](https://www.r4epi.com/using-git-and-github#creating-a-pull-request) or in the [GitHub documentation](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests). 
 
-    -   **data_01_aps_investigations_import.qmd** -  Cleans the raw APS investigations dataset from the CSV file in the shared folder and creates an RDS file containing the cleaned data.
+[Top](#top)
 
-    -   **data_02_clutter_scale_import.qmd** -  Cleans the raw clutter scale dataset from the CSV file in the shared folder and creates an RDS file containing the cleaned data.
+# Data management decisions
 
-    -   **data_03_general_health_import.qmd** -  Cleans the raw general health dataset from the CSV file in the shared folder and creates an RDS file containing the cleaned data.
+To make the data as transparent and easy to maintain as possible, this public wiki includes other pages that discuss _why_ various other data management decisions were made and _how_ they were implemented. Please use the navigation pane on the right side of this screen to view them. 
 
-    -   **data_04_observational_measures_import.qmd** - Cleans the raw observational measures dataset from the CSV file in the shared folder and creates an RDS file containing the cleaned data.
-
-    -   **data_05_self-report_import.qmd** - Cleans the raw self-report dataset from the CSV file in the shared folder and creates an RDS file containing the cleaned data.
-
-    -   **data_06_sociodemographic_information_import.qmd** - Cleans the raw sociodemographic information dataset from the CSV file in the shared folder and creates an RDS file containing the cleaned data.\
-
-    -   **data_07_lead_panel_assessment_import.qmd** - Cleans the raw lead panel assessment dataset from the CSV file in the shared folder and creates an RDS file containing the cleaned data.
-
-    -   **data_08_participant_import.qmd** - Cleans the raw participant dataset from the CSV file in the shared folder and creates an RDS file containing the cleaned data.
-
--   **codebooks folder**
-
-    -   **data_02_aps_investigations_codebook.qmd** - Creates codebook for the APS investigations dataset using the RDS file generated by data_02_aps_investigations_import.qmd.
-
-    -   **data_03_clutter_scale_codebook.qmd** - Creates codebook for the clutter scale dataset using the RDS file generated by data_03_clutter_scale_import.qmd.
-
-    -   **data_04_general_health_codebook.qmd** - Creates codebook for the general health dataset using the RDS file generated by data_04_general_health_import.qmd.
-
-    -   **data_05_observational_measures_codebook.qmd** - Creates codebook for the observational measures dataset using the RDS file generated by data_05_observational_measures_import.qmd.
-
-    -   **data_06_self_report_codebook.qmd** - Creates codebook for the self-report dataset using the RDS file generated by data_06_self-report_import.qmd.
-
-    -   **data_07_sociodemographic_information_codebook.qmd** - Creates codebook for the self-report dataset using the RDS file generated by data_07_sociodemographic_information_import.qmd.
+[Top](#top)
