@@ -10,7 +10,7 @@ To get started, you will want to make sure you have [R](https://cran.r-project.o
 
 ### Analyzing the Cleaned DETECT Follow-Up Interviews data
 
-This section gives instructions for analyzing the cleaned DETECT Follow-Up Interviews data, as opposed to _modifying_ the cleaned DETECT Follow-Up Interviews data.
+This section gives instructions for _analyzing_ the cleaned DETECT Follow-Up Interviews data, as opposed to _modifying_ the cleaned DETECT Follow-Up Interviews data.
 
 1. View or download the codebook. Please view the [[Codebooks]] wiki page for more information.
 
