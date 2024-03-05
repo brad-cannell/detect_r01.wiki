@@ -14,7 +14,7 @@ This section gives instructions for _analyzing_ the cleaned DETECT Follow-Up Int
 
 1. View or download the codebook. Please view the [[Codebooks]] wiki page for more information.
 
-2. Download the data. Please view the [[DETECT Follow-Up Interviews Data]] wiki page for more information.
+2. Download the data. Please view the [[DETECT Data]] wiki page for more information.
 
 3. Complete your data analysis. 
 
@@ -24,7 +24,7 @@ This section gives instructions for modifying the cleaned DETECT Follow-Up Inter
 
 1. Clone the repository. Please view the [[Cloning the Repository]] wiki page for more information.
 
-2. Download the data. Please view the [[DETECT Follow-Up Interviews Data]] wiki page for more information.
+2. Download the data. Please view the [[DETECT Data]] wiki page for more information.
 
 3. Begin editing the code files. Please view the [[File Structure]] wiki page for more information about the purpose of each file.
 
