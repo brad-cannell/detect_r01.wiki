@@ -1,4 +1,4 @@
-This page describes the organization of the files in the Link2Care Public repository. This information can be used to navigate and appropriately modify folders and files.
+This page describes the organization of the files in the detect_fu_interviews_public repository. This information can be used to navigate and appropriately modify folders and files.
 
 ## Page contents
 
@@ -8,136 +8,66 @@ This page describes the organization of the files in the Link2Care Public reposi
 
 ## Folder structure
 
-* **codebooks**. This folder contains the codebooks for `combined_participant_data.rds` and `combined_participant_data.sav`. You can read more about the codebooks [[here|Codebooks]].
+-   **codebooks**: This folder contains the codebooks for the F/U interview data frames. It also contains the code used to create the codebooks.
+    - **variable_descriptions**: This folder contains RDS files of variable names and descriptions extracted from the codebook attributes.
 
-* **data**. This folder contains Link2Care data files, including raw and cleaned data (e.g., csv, Rds). Data cannot be stored on GitHub because files uploaded to GitHub are generally not considered secure or private. More information about accessing and using data is given on the [[Link2Care Data]] page.
+-   **data**: This folder contains data files (e.g., csv, Rds).
 
-* **img**. This folder contains image files.
+-   **data_management**: This folder contains code files used to import, clean, and transform the F/U interview data.
+    - **qaqc**: This folder contains code files used to check the quality of the data.
+    - **unique_person_identification**: This folder contains code files used to create unique person identifiers.
 
-* **one_offs**. This folder contains code for minor one-off and exploratory analyses.
+-   **docs**: This folder contains Word, PDF, and other documents that aren't direct inputs to, or outputs of, any data management or analysis code, but they do provide context or other useful information.
 
-* **quarterly_reports**. This folder contains the quarterly reports that were used while the project was still actively collecting data. It also contains the R code that was used to create them.
+-   **exploratory**: This folder contains code for minor one-off and exploratory analyses.
 
-* **r**. This folder contains R scripts. R scripts are generally only used for writing custom functions.
-
-* **spss_syntax**. This folder contains SPSS syntax files that were created in the very early stages of the project. They are no longer used in any meaningful way, but they are stored here for archiving.
+-   **r**: This folder contains R scripts. Typically, R scripts are only used for writing custom functions.
 
 ## What do all the code files in this repository do? {#files}
 
-In general, you won't be able to do much with the files in this repository without the Link2Care data. So, if you haven't already, you will To create/update the combined Link2Care survey data analysis data set, you may need to edit one or more of the following code files.
+In general, you won't be able to do much with the files in this repository without the DETECT Follow-Up Interviews data. So, if you haven't already, you will need to [[download the DETECT data to your computer|DETECT Data]]. Below are descriptions for the purposes of each of the files in this repository:
+-   **data_management folder**
 
-### guide_01_variable_map_functions.qmd
+    -   **data_01_aps_investigations_import.qmd** -  Cleans the APS investigations dataset and creates an RDS file containing the cleaned data.
 
-Most people will have no use for this file. This file is intended to provide a high-level overview of the **variable map** structure utilized in the processing of the Link2Care data sets and creation of the combined data set. It includes a rationale for why the variable map structure was created, an example of how to read and interpret the variable map, and example uses of the related functions/scripts written for this structure.
+    -   **data_02_consent_import.qmd** - Cleans the consent dataset and creates an RDS file containing the cleaned data.
 
-### retrieve_data_stats.R
+    -   **data_03_clutter_scale_import.qmd** -  Cleans the clutter scale dataset and creates an RDS file containing the cleaned data.
 
-This function is used for performing data checks while building the combined participant data set. It contains the expected file path, number of rows, number of columns, and columns names for all data sets. This information is stored in this function (as opposed to each Quarto data cleaning file) to avoid repetitive and/or bulky code. It also facilitates a single point of comparison for the data files, and thus one location that would require modification and recording at any given time. 
+    -   **data_04_general_health_import.qmd** -  Cleans the general health dataset and creates an RDS file containing the cleaned data.
 
-**Important:** If you change the expected file path, number of rows, number of columns, or columns names for any of the Imported data sets below (i.e., listed under the "Imports" bullets), those changes will need to be reflected in `retrieve_data_stats.R`. If not, it will cause errors to be thrown in `data_survey_01_preprocess.qmd` through `data_survey_06_codebookr.qmd`.
+    -   **data_05_observational_measures_import.qmd** - Cleans the observational measures dataset and creates an RDS file containing the cleaned data.
 
-### data_survey_01_preprocess.qmd 
+    -   **data_06_self-report_import.qmd** - Cleans the self-report dataset and creates an RDS file containing the cleaned data.
 
-This file is step 1 in processing the source data from Link2Care (L2C) into a single data set for analysis. This file is used to perform pre-processing on the Delayed Discount Task (DDT), Arrest Data, and Bridge Session Minutes Data so that they can be used to create the variable map. These data sources required pre-processing as they were not in a Subject-Visit format.
+    -   **data_07_sociodemographic_information_import.qmd** - Cleans the sociodemographic information dataset and creates an RDS file containing the cleaned data.
 
-- Imports: `master_log.xlsx`, `L2C_DDT_Database_1.sav`, `arrest.xlsx`, `bridge_session_minutes.xlsx`, `bridge_point_fixes.xlsx`
+    -   **data_08_lead_panel_assessment_import.qmd** - Cleans the LEAD panel assessment dataset and creates an RDS file containing the cleaned data.
 
-- Exports: `ml_protocol_dates.rds`, `ml_protocol_dates.sav`, `l2c_ddt_database_2_long.rds`, `l2c_ddt_database_2_long.sav`, `arrest_1.rds`, `arrest_1.sav`, `bridge_1.rds`, `bridge_1.sav`
+    -   **data_09_participant_import.qmd** - Cleans the participant dataset and creates an RDS file containing the cleaned data.
 
-- Uses: This file should need modification rarely, if ever. It should really only need to be modified if one of the import data sets is modified.
+    -   **data_10_merged_detect_fu_data.qmd** - Combines all the DETECT Follow-Up data sets into a single one that can be used for analysis. This combined data set can be used with the code in the custom function file `extract_df_from_merged_detect.R`.
 
-- If modified: Rerun `data_survey_02_map_variables.qmd` through `data_survey_06_codebookr.qmd`.
-  
-### data_survey_02_map_variables.qmd 
 
-This file is step 2 in processing the source data from Link2Care (L2C) into a single data set for analysis. This file is used to generate the organizational map linking Link2Care follow-up visit source data variables to the final combined data set. Identification of desired variables, linkage of source data variables that capture identical data, and organization of variables into a logical order are achieved.
+-   **codebooks folder**
 
-- Setup: Before running this file, you will need to create a subfolder to the `data/` folder of your local repository called `combined_participant_data`.
-  
-- Imports: `Visit_1_Data.SAV`, `Visit_2_Data.SAV`, `Visit_3_Data.SAV`, `Visit_4_Data.SAV`, `Visit_5_Data.SAV`, `All_Visits_Redcap.sav`, `master_log.xlsx`, `TLFB_Database.sav`, `l2c_ddt_database_2_long.rds`, `arrest_1.rds`, `bridge_1.rds`
-  
-- Exports: `variable_map_01.rds` (R readable), `variable_map_01.xlsx` (human readable)
+    -   **data_01_aps_investigations_codebook.qmd** - Creates codebook for the APS investigations dataset using the RDS file generated by data_02_aps_investigations_import.qmd.
 
-- Uses: This file should need modification rarely, if ever. It should really only need to be modified if `data_survey_01_preprocess.qmd` is modified.
+    -   **data_03_clutter_scale_codebook.qmd** - Creates codebook for the clutter scale dataset using the RDS file generated by data_03_clutter_scale_import.qmd.
 
-- If modified: 
+    -   **data_04_general_health_codebook.qmd** - Creates codebook for the general health dataset using the RDS file generated by data_04_general_health_import.qmd.
 
-  - Rerun `data_survey_03_combining.qmd` through `data_survey_06_codebookr.qmd`.
-  - If the files exported from this file are modified, they must be manually saved to the `Combined Participant Data` folder in the [SharePoint Document Library](https://uthtmc.sharepoint.com/sites/Link2Careproject/Shared%20Documents/Forms/AllItems.aspx?FolderCTID=0x0120006E0BACD8A16088448D2612FA6139360C&id=%2Fsites%2FLink2Careproject%2FShared%20Documents%2FGeneral%2FParticipant%20Data%2FCombined%20Participant%20Data&viewid=2ea95548%2Dd054%2D4be2%2Db220%2D734e7d0d88dc).
+    -   **data_05_observational_measures_codebook.qmd** - Creates codebook for the observational measures dataset using the RDS file generated by data_05_observational_measures_import.qmd.
 
-### data_survey_03_combining.qmd 
+    -   **data_06_self_report_codebook.qmd** - Creates codebook for the self-report dataset using the RDS file generated by data_06_self-report_import.qmd.
 
-This file is step 3 in processing the source data from Link2Care (L2C) into a single data set for analysis. This file involves processing and merging the data into a combined and organized data set, using the Variable Map created in previous steps.
+    -   **data_07_sociodemographic_information_codebook.qmd** - Creates codebook for the self-report dataset using the RDS file generated by data_07_sociodemographic_information_import.qmd.
 
-- Imports: `Visit_1_Data.SAV`, `Visit_2_Data.SAV`, `Visit_3_Data.SAV`, `Visit_4_Data.SAV`, `Visit_5_Data.SAV`, `All_Visits_Redcap.sav`, `master_log.xlsx`, `TLFB_Database.sav`, `l2c_ddt_database_2_long.rds`, `arrest_1.rds`, `bridge_1.rds`, `variable_map_01.rds`
+    -   **data_08_lead_panel_assessment_codebook.qmd** - Creates codebook for the LEAD panel assessment dataset using the RDS file generated by data_08_lead_panel_assesment_import.qmd.
 
-- Exports: `combined_data_01.rds`, `combined_data_01.sav`
+    -   **data_09_participant_codebook.qmd** - Creates codebook for the participant dataset using the RDS file generated by data_09_participant_import.qmd.
 
-- Uses: This file should need modification rarely, if ever. It should really only need to be modified if `data_survey_01_preprocess.qmd` and/or `data_survey_02_map_variables.qmd` are modified.
-
-- If modified: 
-
-  - Rerun `data_survey_04_calculating.qmd` through `data_survey_06_codebookr.qmd`.
-  - If the files exported from this file are modified, they must be manually saved to the `Combined Participant Data` folder in the [SharePoint Document Library](https://uthtmc.sharepoint.com/sites/Link2Careproject/Shared%20Documents/Forms/AllItems.aspx?FolderCTID=0x0120006E0BACD8A16088448D2612FA6139360C&id=%2Fsites%2FLink2Careproject%2FShared%20Documents%2FGeneral%2FParticipant%20Data%2FCombined%20Participant%20Data&viewid=2ea95548%2Dd054%2D4be2%2Db220%2D734e7d0d88dc).
-
-### data_survey_04_calculating.qmd 
-
-This file is step 4 in processing the source data from Link2Care (L2C) into a single data set for analysis. This file involves consolidating redundant variables within the combined data set and recreation of **calculated variables**.
-
-This file imports `race_point_fixes.xlsx`, which contains point-fixes for race values. There were several disparities in values for race, Hispanic origin, and age found previously between the Master Log and subject responses. These disparities were resolved in discussion with the PIs on 2023-11-22; The values for race require several point-fixes. If `race_point_fixes.xlsx` is modified, it must be manually saved to the `Combined Participant Data` folder in the [SharePoint Document Library](https://uthtmc.sharepoint.com/sites/Link2Careproject/Shared%20Documents/Forms/AllItems.aspx?FolderCTID=0x0120006E0BACD8A16088448D2612FA6139360C&id=%2Fsites%2FLink2Careproject%2FShared%20Documents%2FGeneral%2FParticipant%20Data%2FCombined%20Participant%20Data&viewid=2ea95548%2Dd054%2D4be2%2Db220%2D734e7d0d88dc) and to the `Data for link2care_public` folder in the [SharePoint Document Library](https://uthtmc.sharepoint.com/:f:/r/sites/Link2Careproject/Shared%20Documents/General/Participant%20Data/Data%20for%20link2care_public?csf=1&web=1&e=bSD3dj).
-
-- Imports: `combined_data_01.rds`, `variable_map_01.rds`, `master_log.xlsx`, `ml_protocol_dates.rds`, `race_point_fixes.xlsx`
-
-- Exports: `combined_data_02.rds`, `combined_data_02.sav`, `variable_map_02.rds`, `variable_map_02.xlsx`
-
-- Uses:
-
-  - This file uses and modifies the variable map. 
-  - This file uses and modifies the combined participant survey data.
-  - This file may need to be modified more often than the previous files. For example, if we need modify or created calculated variables, add new variables, or drop columns from the combined participant survey data.
-  
-- If modified: 
-
-  - Rerun `data_survey_05_post_processing.qmd` and `data_survey_06_codebookr.qmd`.
-  - If the files exported from this file are modified, they must be manually saved to the `Combined Participant Data` folder in the [SharePoint Document Library](https://uthtmc.sharepoint.com/sites/Link2Careproject/Shared%20Documents/Forms/AllItems.aspx?FolderCTID=0x0120006E0BACD8A16088448D2612FA6139360C&id=%2Fsites%2FLink2Careproject%2FShared%20Documents%2FGeneral%2FParticipant%20Data%2FCombined%20Participant%20Data&viewid=2ea95548%2Dd054%2D4be2%2Db220%2D734e7d0d88dc).
-
-### data_survey_05_post_processing.qmd 
-
-This file is step 5 in processing the source data from Link2Care (L2C) into a single data set for analysis. This file includes final variable naming, flagging PHI variables, adding some attributes for the codebook, annonymizing care manager names, and miscellaneous other post-processing modifications.
-  
-- Imports: `combined_data_02.rds`, `variable_map_02.rds`
-
-- Exports: `combined_data_03.rds`, `combined_data_03.sav`, `variable_map_03.rds`, `variable_map_03.xlsx`
-
-- Uses:
-
-  - This file uses and modifies the variable map. 
-  - This file uses and modifies the combined participant survey data.
-  - This file may need to be modified more often than some of the previous files. For example, if we need modify variable names or attributes for the codebook.
-  
-- If modified: 
-
-  - Rerun `data_survey_06_codebookr.qmd`.
-  - If the files exported from this file are modified, they must be manually saved to the `Combined Participant Data` folder in the [SharePoint Document Library](https://uthtmc.sharepoint.com/sites/Link2Careproject/Shared%20Documents/Forms/AllItems.aspx?FolderCTID=0x0120006E0BACD8A16088448D2612FA6139360C&id=%2Fsites%2FLink2Careproject%2FShared%20Documents%2FGeneral%2FParticipant%20Data%2FCombined%20Participant%20Data&viewid=2ea95548%2Dd054%2D4be2%2Db220%2D734e7d0d88dc).
-  
-### data_survey_06_codebookr.qmd 
-
-This file generates a codebook from the combined Link2Care (L2C) data set and variable map using the [codebookr](https://github.com/brad-cannell/codebookr) package. It also creates a more stylized and human-legible form of the Variable Map, with any identifiers in labels removed.
-
-- Imports: `combined_data_03.rds`, `variable_map_03.rds`
-
-- Exports: `Link2Care Combined Subject Data.docx`, `combined_participant_data_map.xlsx`, `combined_participant_data.rds`, `combined_participant_data.sav`
-
-- Uses:
-
-  - This file uses and modifies the variable map. 
-  - This file uses and modifies the combined participant survey data.
-  - This file needs to be modified when the codebook needs to be updated. The codebook needs to be updated every time there is a change to `combined_participant_data.rds` and `combined_participant_data.sav`.
-  
-- If modified: 
-
-  - Open the Word version of the codebook and save it as a PDF file every time it is updated. The codebook is a large file and it is typically easier to share and use in PDF form.
-  - If the files exported from this file are modified, they must be manually saved to the `Combined Participant Data` folder in the [SharePoint Document Library](https://uthtmc.sharepoint.com/sites/Link2Careproject/Shared%20Documents/Forms/AllItems.aspx?FolderCTID=0x0120006E0BACD8A16088448D2612FA6139360C&id=%2Fsites%2FLink2Careproject%2FShared%20Documents%2FGeneral%2FParticipant%20Data%2FCombined%20Participant%20Data&viewid=2ea95548%2Dd054%2D4be2%2Db220%2D734e7d0d88dc).
+    -   **data_10_merged_detect_fu_data_codebook.qmd** - Creates codebook for the merged data set using the RDS file generated by data_10_merged_detect_fu_data.qmd.
 
 [Top](#top)
 
