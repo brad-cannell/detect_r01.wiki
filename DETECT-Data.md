@@ -2,7 +2,7 @@
 
 The DETECT Follow-Up Interviews data is not stored in this repository because it must be securely stored and transferred to protect participants' privacy. Files uploaded to GitHub are available to the public by default and are not considered secure. 
 
-Therefore, most of the DETECT data is currently stored in a UTHealth [SharePoint Document Library](https://uthtmc.sharepoint.com/:f:/r/sites/SPHDETECT-RPC/Shared%20Documents/DETECT%20R01%202018/02%20Shared%20Folders/DETECT%20Follow-up%20Interview%20Data%20Shared/[data](https://uthtmc.sharepoint.com/:f:/r/sites/SPHDETECT-RPC/Shared%20Documents/DETECT%20R01%202018/02%20Shared%20Folders/DETECT%20Follow-up%20Interview%20Data%20Shared/data?csf=1&web=1&e=QDDBNo)?csf=1&web=1&e=QDDBNo). If you are an IRB approved investigator or research assistant, please contact Brad Cannell ([Michael.B.Cannell@uth.tmc.edu](mailto:Michael.B.Cannell@uth.tmc.edu)) for access to the SharePoint Document Library. 
+Therefore, the DETECT data is currently stored in a UTHealth [SharePoint Document Library](https://uthtmc.sharepoint.com/:f:/r/sites/SPHDETECT-RPC/Shared%20Documents/DETECT%20R01%202018/02%20Shared%20Folders/DETECT%20Follow-up%20Interview%20Data%20Shared?csf=1&web=1&e=a5aTdo). If you are an IRB approved investigator or research assistant, please contact Brad Cannell ([Michael.B.Cannell@uth.tmc.edu](mailto:Michael.B.Cannell@uth.tmc.edu)) for access to the SharePoint Document Library. 
 
 To access the DETECT data, complete the following steps after you have [[cloned|Cloning the Repository]] the detect_fu_interviews_public repository to your computer.
 
