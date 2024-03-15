@@ -15,4 +15,4 @@ To access the DETECT data, complete the following steps after you have [[cloned|
 
 Your repository should now have all of the raw and cleaned individual data sets.
 
-**You must securely store the analysis data on your computer. If you aren't sure how to do that, please contact one of the study's principal investigators.**
+**You must securely store the analysis data on your computer. If you aren't sure how to do that, please contact Brad Cannell ([Michael.B.Cannell@uth.tmc.edu](mailto:Michael.B.Cannell@uth.tmc.edu)).**
