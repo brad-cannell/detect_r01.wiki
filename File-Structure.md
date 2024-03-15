@@ -3,7 +3,7 @@ This page describes the organization of the files in the detect_fu_interviews_pu
 ## Page contents
 
 -   [Folder structure](#folder-structure)
--   [What do all the files in this repository do?](#files)
+-   [What do all the files in this repository do?](#what-do-all-the-code-files-in-this-repository-do)
 -   [File naming conventions](#file-naming-conventions)
 
 ## Folder structure
@@ -23,7 +23,7 @@ This page describes the organization of the files in the detect_fu_interviews_pu
 
 -   **r**: This folder contains R scripts. Typically, R scripts are only used for writing custom functions.
 
-## What do all the code files in this repository do? {#files}
+## What do all the code files in this repository do?
 
 In general, you won't be able to do much with the files in this repository without the DETECT Follow-Up Interviews data. So, if you haven't already, you will need to [[download the DETECT data to your computer|DETECT Data]]. Below are descriptions for the purposes of each of the files in this repository:
 -   **data_management folder**
