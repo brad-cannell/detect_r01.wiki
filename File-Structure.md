@@ -46,7 +46,7 @@ In general, you won't be able to do much with the files in this repository witho
 
     -   **data_09_participant_import.qmd** - Cleans the participant dataset and creates an RDS file containing the cleaned data.
 
-    -   **data_10_merged_detect_fu_data.qmd** - Combines all the DETECT Follow-Up data sets into a single one that can be used for analysis. This combined data set can be used with the code in the custom function file `extract_df_from_merged_detect.R`.
+    -   **data_10_merged_detect_fu_data.qmd** - Combines all the DETECT Follow-Up data sets into a single data set that can be used for analysis. This combined data set can be used with the code in the custom function file `extract_df_from_merged_detect.R`.
 
 
 -   **codebooks folder**
@@ -89,8 +89,8 @@ In general, you won't be able to do much with the files in this repository witho
 * Images should be png and should be saved to the img folder and given a 
   descriptive name.
 
-* Word and pdf files should be saved to the docs folder and given a 
+* Word and pdf files should be saved to the `docs/` folder and given a 
   descriptive name.
 
-* RDS, RData, CSV, Excel, etc. files should be saved to the data folder and
+* RDS, RData, CSV, Excel, etc. files should be saved to the `data/` folder and
   given a descriptive name.
