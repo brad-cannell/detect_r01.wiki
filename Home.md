@@ -20,7 +20,7 @@ This section gives instructions for _analyzing_ the cleaned DETECT Follow-Up Int
 
 ### Modifying the cleaned DETECT Follow-Up Interviews data
 
-This section gives instructions for modifying the cleaned DETECT Follow-Up Interviews data. Again, this should not be done frequently, and should never be done without notifying the project's principal investigators.
+This section gives instructions for modifying the cleaned DETECT Follow-Up Interviews data. Again, this should not be done frequently, and should never be done without notifying the project's principal investigator.
 
 1. Clone the repository. Please view the [[Cloning the Repository]] wiki page for more information.
 
