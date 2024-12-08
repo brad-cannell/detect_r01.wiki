@@ -77,11 +77,15 @@ In general, you won't be able to do much with the files in this repository witho
 
     -   **add_shade_column.R** – This file contains a function that adds a new column called `shade` to a data frame, which is always in the first position. The value of `shade` will alternate between TRUE and FALSE according to the value of the `var` column. It will be used to add a background to the DataTable with every other variable shaded.
 
+    -   **broad_check_message.R** - Function that generates a data file info message. 
+
     -   **cont_stats.R** – This file contains a function that creates statistical summary columns containing calculated values for n, mean, and 95% confidence interval; and median and 95% confidence interval for a numeric column using the `n_mean_ci` and `n_median_ci` functions.
 
     -   **cont_stats_grouped.R** - This file contains a function that creates statistical summary columns containing calculated values for N, mean and 95% confidence interval; and median and 95% confidence interval for a numeric column grouped by another column using the `n_mean_ci_grouped` and `n_median_ci_grouped` functions.
 
     -   **convert_label_to_cb_add_col_attributes.R** – This file contains a function that creates a new file using the code in `data_survey_23_codebook.Rmd` with the label function replaced by the cb_add_col_attributes function (WIP L2C).
+
+    -   **data_cleaning_tools.R** – This file contains functions used in the data management data cleaning files. These functions provide summaries of data variable values that help in the data-cleaning process.
 
     -   **fact_reloc.R** - This file contains a function that creates a new factor version of a column and then positions the new factor column directly behind the non-factor version of the column in the data frame. The new factor column will automatically use the `_f` naming convention. Internally, it uses a combination of `factor()` and `dplyr::relocate()`.
 
