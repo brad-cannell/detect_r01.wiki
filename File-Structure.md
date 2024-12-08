@@ -89,6 +89,8 @@ In general, you won't be able to do much with the files in this repository witho
 
     -   **fact_reloc.R** - This file contains a function that creates a new factor version of a column and then positions the new factor column directly behind the non-factor version of the column in the data frame. The new factor column will automatically use the `_f` naming convention. Internally, it uses a combination of `factor()` and `dplyr::relocate()`.
 
+    -   **get_unique_value_summary.R** - This file contains a function that creates a summary table of unique values in target columns, with counts.
+
     -   **identify_codebook_variables_to_update.R** - The purpose of the function in this file is to compare the variables included in the last run of the codebook file to the variables in the last run of the data cleaning file so it's easier to determine which variables need to be included and which need to be removed from the codebook.
 
     -   **import_data.R** - This file contains a function that imports the data that will be used to create master tables. This dataset, `combined_participant_data.rds` is created in `link2care_public/data_survey_21_merge.Rmd`. Additionally, this code assumes that this file is being run from the SharePoint `General` folder. The data will be imported at the top of every .qmd file. That way, the details in the Administrative Information table on the home page are correct for all tables (L2C).
@@ -100,6 +102,10 @@ In general, you won't be able to do much with the files in this repository witho
     -   **lead_positive_votes_analysis.R** - The function in this file creates a data frame that summarizes the lead panel data by including columns that indicate: the total number of positive votes; the proportion of positive votes; whether there are any positive votes for each type of abuse for each assessment; whether there are any positive votes across all subtypes of abuse for each assessment; the LEAD Assessment determination based on a majority vote for each assessment; the final LEAD Assessment determination - the result of the majority vote of the secondary assessment (if one was done) or initial assessment (if a secondary assessment wasn't done).
 
     -   **merge_unique_id_to_detect_data_set.R** - The function in this file merges the unique person ID from the `participant_unique_id.rds ` file to a DETECT FU Interview data set.
+
+    -   **missingness_pattern.R** - The function in this file creates a flextable showing missingness patterns for a data frame.
+
+    -   **missingness_summary.R** - The function in this file creates a flextable showing a missingness summary of the number of missing and non-missing rows for each data frame variable specified.
 
     -   **n_mean_ci.R** - The function in this file creates statistical summary columns containing calculated values for N, mean, and 95% confidence interval for a numeric column.
 
@@ -118,8 +124,6 @@ In general, you won't be able to do much with the files in this repository witho
     -   **recoding_factoring_relocating.R** - The functions in this file recode character columns to numeric columns, convert the numeric columns into factors, and then relocate the factor versions of the columns directly after the numeric versions. 
 
     -   **unique_case_count.R** - The function in this file creates a summary that includes the count and proportion for each unique ID grouped by a given variable.
-
-    -   **unique_people.R** - The function in this file adds new columns to a data set that indicate the number of visits or rows for each unique person and the visit number for each Medstar ID; creates a data set containing information from only the first visit for each unique person; and creates a summary table with counts of unique names and the number of names that occur once or more than once.
 
     -   **variable_descriptions.R** - The function in this file generates a data frame of column names and descriptions based on the attributes created in the codebook generation files using the cb_add_col_ attributes function.
 
