@@ -45,6 +45,9 @@ In general, you won't be able to do much with the files in this repository witho
     -   **data_01_lead_panel_assessment_import.qmd** - Cleans the LEAD panel assessment dataset and creates an RDS file containing the cleaned data.
 
     -   **data_01_participant_import.qmd** - Cleans the participant dataset and creates an RDS file containing the cleaned data.
+    -   **unique_person_identification** 
+        -  **data_01_unique_person_fastlink_detect_fu_data** - Creates fastlink output to identify unique people with different MedStar IDs in the DETECT FU Interview study and assign unique identifiers to them.
+        -  **data_02_unique_person_detect_fu_data** - Includes code that processes the fastlink output and outputs a participant dataset with a unique identifier. 
 
 
 -   **codebooks folder**
