@@ -30,23 +30,21 @@ In general, you won't be able to do much with the files in this repository witho
 
     -   **data_01_aps_investigations_import.qmd** -  Cleans the APS investigations dataset and creates an RDS file containing the cleaned data.
 
-    -   **data_02_consent_import.qmd** - Cleans the consent dataset and creates an RDS file containing the cleaned data.
+    -   **data_01_consent_import.qmd** - Cleans the consent dataset and creates an RDS file containing the cleaned data.
 
-    -   **data_03_clutter_scale_import.qmd** -  Cleans the clutter scale dataset and creates an RDS file containing the cleaned data.
+    -   **data_01_clutter_scale_import.qmd** -  Cleans the clutter scale dataset and creates an RDS file containing the cleaned data.
 
-    -   **data_04_general_health_import.qmd** -  Cleans the general health dataset and creates an RDS file containing the cleaned data.
+    -   **data_01_general_health_import.qmd** -  Cleans the general health dataset and creates an RDS file containing the cleaned data.
 
-    -   **data_05_observational_measures_import.qmd** - Cleans the observational measures dataset and creates an RDS file containing the cleaned data.
+    -   **data_01_observational_measures_import.qmd** - Cleans the observational measures dataset and creates an RDS file containing the cleaned data.
 
-    -   **data_06_self-report_import.qmd** - Cleans the self-report dataset and creates an RDS file containing the cleaned data.
+    -   **data_01_self-report_import.qmd** - Cleans the self-report dataset and creates an RDS file containing the cleaned data.
 
-    -   **data_07_sociodemographic_information_import.qmd** - Cleans the sociodemographic information dataset and creates an RDS file containing the cleaned data.
+    -   **data_01_sociodemographic_information_import.qmd** - Cleans the sociodemographic information dataset and creates an RDS file containing the cleaned data.
 
-    -   **data_08_lead_panel_assessment_import.qmd** - Cleans the LEAD panel assessment dataset and creates an RDS file containing the cleaned data.
+    -   **data_01_lead_panel_assessment_import.qmd** - Cleans the LEAD panel assessment dataset and creates an RDS file containing the cleaned data.
 
-    -   **data_09_participant_import.qmd** - Cleans the participant dataset and creates an RDS file containing the cleaned data.
-
-    -   **data_10_merged_detect_fu_data.qmd** - Combines all the DETECT Follow-Up data sets into a single data set that can be used for analysis. This combined data set can be used with the code in the custom function file `extract_df_from_merged_detect.R`.
+    -   **data_01_participant_import.qmd** - Cleans the participant dataset and creates an RDS file containing the cleaned data.
 
 
 -   **codebooks folder**
