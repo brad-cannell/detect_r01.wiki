@@ -1,8 +1,10 @@
+
 This page describes the organization of the files in the detect_fu_interviews_public repository. This information can be used to navigate and appropriately modify folders and files.
 
 ## Page contents
 
 -   [Folder structure](#folder-structure)
+-   [Data folder structure and contents](#data-folder-structure-and-contents)
 -   [What do all the files in this repository do?](#what-do-all-the-code-files-in-this-repository-do)
 -   [File naming conventions](#file-naming-conventions)
 
@@ -26,9 +28,43 @@ This page describes the organization of the files in the detect_fu_interviews_pu
 
 -   **r**: This folder contains R scripts. Typically, R scripts are only used for writing custom functions.
 
+[Top](#top)
+
+## Data folder structure and contents
+
+-   **notes_documents**: Contains detailed note files relating to Record Linkage of APS and MedStar data, which contain PHI. Dedicated files exist to document the MedStar data and the APS data. Recommend starting with "notes_01_task_01_00_merging aps and medstar task.DOCX"
+
+-   **deidentified**: Contains all de-identified versions of the data. Includes dedicated documentation.
+    -   **aps**: Contains de-identified APS data sets
+    -   **medstar**: Contains de-identified MedStar EMS Response and Follow-up interview records
+    -   **record_linkage**: Contains de-identified versions of the record-linkage maps that connect MedStar Responses to APS Investigations and Intakes
+    -   **docs**: Includes codebooks and notes relating to the de-identified data. 
+
+-   **cleaned_rds_files**: Contains RDS file outputs
+    -   **analysis**: Contains the identifier-containing MedStar Record/Encounter-level (medstar_01_record_lvl.rds) and subject-level (medstar_02_subj-lvl.rds) data sets used in analysis.
+    -   **record_linkage**: Contains files relating to record linkage task, including intermediate outputs. Primary directory of interest is "maps", which includes final record-linkage maps.
+    -   **reidentification**: Contains maps which would permit re-identification of records in the de-identified versions of the data set (links anonymized, DETECT-specific identifier proxies to original identifiers).
+
+-   **DETECT Shared with APS**: Contains source files for APS data in XLSX format, with additional notes from APS in a DOCX file.
+
+-   **filemaker_pro_exports**: Contains source files for MedStar EMS response and follow-up interview data in CSV format.
+
+-   **unique_id_creation**: Contains RDS files relating to the within-set ID creation for the MedStar data. Includes the original fastlink output and a modified version of the MedStar Response data (data/cleaned_rds_files/participant_import.rds) with a preliminary within-set unique subject ID included.
+
+-   **verification_data**: Contains files used for verification of data, such as USPS ZIP-Code to State maps. Has a README.txt file.
+
+-   **codebook_values**: Contains CSV files containing attribute values used in codebook generation with codebookr.
+
+-   **aps_fuzzy-prep-clean_point-fixes.csv**: Contains point-fixes that required the use of PHI for observations in the APS data (used in data_unique_person_01_aps_01_cleaning.qmd)
+
+-   **medstar_fuzzy-prep-clean_point-fixes.csv**: Contains point-fixes that required the use of PHI for observations in the MedStar data (used in data_unique_person_02_ms-aps_0_fl_generation.qmd)
+
+[Top](#top)
+
 ## What do all the code files in this repository do?
 
 In general, you won't be able to do much with the files in this repository without the DETECT Follow-Up Interviews data. So, if you haven't already, you will need to [[download the DETECT data to your computer|DETECT Data]]. Below are descriptions for the purposes of each of the files in this repository:
+
 -   **data_management folder**
 
     -   **data_01_aps_investigations_import.qmd** -  Cleans the APS investigations dataset and creates an RDS file containing the cleaned data.
@@ -170,3 +206,5 @@ In general, you won't be able to do much with the files in this repository witho
 
 * RDS, RData, CSV, Excel, etc. files should be saved to the `data/` folder and
   given a descriptive name.
+
+[Top](#top)
